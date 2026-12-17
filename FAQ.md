@@ -55,9 +55,26 @@ It disappears from every canvas, and connections that start or end at it are del
 Set the **Device** field of those VMs in NetBox to the host they run on. Then they are linked to the device and fail
 with it. **Add missing** on the device adds its VMs to the canvas.
 
+### My servers stay reachable through Tailscale although the home network failed.
+Tailscale, WireGuard and ZeroTier run over the home network, so they are no second path. Give the VPN's prefix (for
+Tailscale usually `100.64.0.0/10`) the NetBox tag with the slug `overlay` (*Customization → Tags*, then edit the
+prefix) and reload the canvas. See [[Impact Analysis]], *Overlay networks (VPN)*.
+
+### How do I make all HTTP lines blue?
+
+Click *HTTP* in the colour legend below the canvas (or *Line colours* if HTTP has no colour yet) and pick blue: every
+HTTP line of the canvas changes. *Show* lists those lines in the connection list. See
+[Editor guide](Editor-Guide), *Colour legend*.
+
 ### Can I undo a change?
 Yes: **Undo** / **Redo** in the toolbar (Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y) step back through layout changes in the
 editor. For an older state, save **revisions** (toolbar or the Revisions panel on the canvas page) and restore one.
+**Analysis → Compare** shows what changed since a revision before you restore it.
+
+### The data check says my database has no backup, but it does not need one.
+Click **No backup needed** next to the hint. It puts the NetBox tag `no-backup` on the service; the tag on its host or
+application works too. If it does have a backup, draw a connection from the backup service (restic, Borg, Proxmox
+Backup Server, …) to it.
 Every change is also recorded in the NetBox change log.
 
 ### Which languages does the editor support?

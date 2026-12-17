@@ -32,7 +32,7 @@ at the top and the **canvas** in the middle. Clicking a node or a connection ope
 | Grid / map / link / cable icons | Snap to grid, minimap, show or hide the "runs on" and "member of" lines, show or hide the cables (physical layer) |
 | Fit / reload icons | Show the whole canvas, reload from NetBox |
 | **PNG**, **SVG**, **PDF (A4)** | Export, see [[Export]] |
-| **Analysis** | Failure report, single points of failure and data check, see [[Impact Analysis]] |
+| **Analysis** | Failure report, single points of failure, data check and revision compare, see [[Impact Analysis]] |
 | Search field | Find an object on this canvas by name, host, IP or port. Enter or a click jumps to it and opens its panel; arrow keys move through the hits, Esc clears. |
 | **Autosave** | Save layout changes automatically. When it is off, a **Save** button appears. |
 
@@ -55,6 +55,24 @@ on the canvas, and in the same VRF; a global container prefix matches every VRF)
 interfaces carries it, untagged or tagged. A prefix assigned to a VLAN is linked to that VLAN. Put the networks on one
 side and the hosts on the other to get a bus-like picture. To model traffic *through* a network, add it as a hop of the
 connection instead.
+
+**Network colours:** select a prefix or VLAN and pick a colour under *Network colour on this canvas*. The node and
+all its "member of" lines take it, for example green for the home network and purple for Tailscale. The colour is
+saved with the layout of this canvas. Networks tagged `overlay` (VPN) show a *VPN* badge and dashed lines.
+
+**Colour legend:** the bar below the canvas shows the line colours in use, per protocol, with the number of lines
+(for example *HTTP 22* in orange), and the coloured networks.
+
+- Click a line entry to open its box: **Show** opens the connection list filtered to these lines, so you can go
+  through them one by one; a colour swatch recolours **all** of them at once (HTTP orange → blue); *Status colour*
+  takes the colour away again.
+- **Line colours** opens the same box for every protocol, also those still in the status colour, so you can give
+  a protocol its first colour.
+- Click a network entry to jump to the network on the canvas.
+- A new connection gets the colour that every other line of its protocol on this canvas has.
+
+The colours are the normal per-line colours of the canvas: they are saved with the layout, show in PNG, SVG,
+draw.io, Excalidraw and the YAML export, and the PDF legend lists them.
 
 **IP addresses and circuits** are connection endpoints like hosts and services. An IP address runs on the device or
 VM whose interface it is configured on (a "runs on" line when both are on the canvas, and it fails with it in the
@@ -105,7 +123,10 @@ Lines between nodes come in three kinds:
 
 Arrows show the direction; the label shows protocol, port and data. Proxy connections are drawn a bit thicker.
 
-**Drawing a line:** drag from the dot on the right of a node onto another node. A dialog asks what you mean:
+**Drawing a line:** hover a node to see its six dots, then drag from one of them onto another node. Drop the line on
+a dot (it snaps when you are close) and it stays attached there; drop it anywhere else on the node and that end
+follows the side facing the other object. To change an end later, click the line and then one of the dots; click the
+same dot again to let the end follow the other object. A dialog asks what you mean:
 
 - **Data flow** creates a service connection. The port is taken from the target service (for an application: from
   its services; several ports are offered as buttons). If the source looks like a reverse proxy or tunnel
